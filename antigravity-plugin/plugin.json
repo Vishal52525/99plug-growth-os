@@ -1,0 +1,16 @@
+{
+  "name": "99plug-business-os",
+  "displayName": "99plug Open-Source Business OS & FinOps MCP",
+  "version": "3.6.0",
+  "description": "Cut B2B SaaS bills 60–80% with 80+ open-source business stacks, FinOps TCO calculators, live GEO/AI visibility audits, and 17 remote MCP tools powered by 99plug.com.",
+  "author": {
+    "name": "Vishal Singh",
+    "url": "https://99plug.com"
+  },
+  "homepage": "https://99plug.com/mcp",
+  "suggestedPrompts": [
+    "Build a free open-source business stack for a Solar EPC or Real Estate team to replace Zoho and HubSpot",
+    "Run a live GEO/AI visibility audit and TCO savings estimate for my website using 99plug MCP",
+    "Generate a 1-click Docker Compose open-source solo founder stack (n8n, Umami, Uptime Kuma, Twenty CRM)"
+  ]
+}
