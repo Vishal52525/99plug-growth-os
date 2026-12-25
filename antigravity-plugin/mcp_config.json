@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "99plug-finops": {
+      "serverUrl": "https://99plug.com/api/mcp"
+    }
+  }
+}
