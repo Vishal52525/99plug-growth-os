@@ -1,0 +1,54 @@
+# 100% Open-Source Solo Founder Growth & Operations Stack (Zero SaaS Fees)
+# Run with: docker compose -f docker-compose.oss-solo-stack.yml up -d
+services:
+  # 1. Workflow Automation (replaces Zapier/Make) -> auto-drafts LinkedIn posts, client reports, lead alerts
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: 99plug-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Asia/Kolkata
+      - TZ=Asia/Kolkata
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  # 2. Uptime Monitoring for all 25+ Hostinger & client sites (replaces BetterStack/Pingdom)
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: 99plug-uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+
+  # 3. Privacy-First Analytics across all client sites (replaces GA4/Plausible)
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-latest
+    container_name: 99plug-umami
+    restart: unless-stopped
+    ports:
+      - "3002:3000"
+    environment:
+      - DATABASE_URL=postgresql://umami:change_me_strong_pw@umami-db:5432/umami
+      - APP_SECRET=change_me_random_64_char_secret
+    depends_on:
+      - umami-db
+
+  umami-db:
+    image: postgres:16-alpine
+    container_name: 99plug-umami-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=umami
+      - POSTGRES_USER=umami
+      - POSTGRES_PASSWORD=change_me_strong_pw
+    volumes:
+      - umami_db_data:/var/lib/postgresql/data
+
+volumes:
+  n8n_data:
+  uptime_kuma_data:
+  umami_db_data:

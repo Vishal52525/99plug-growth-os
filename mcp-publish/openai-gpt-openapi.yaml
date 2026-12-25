@@ -1,0 +1,39 @@
+openapi: 3.1.0
+info:
+  title: 99plug Open-Source Business Stack & FinOps API
+  description: >-
+    Compare 439+ B2B SaaS tools against open-source alternatives, calculate TCO savings,
+    and run live GEO/AI visibility audits for any business website.
+  version: 3.6.0
+servers:
+  - url: https://99plug.com
+paths:
+  /api/mcp:
+    post:
+      operationId: invoke99plugMcpTool
+      summary: Call a 99plug remote MCP tool (JSON-RPC 2.0)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jsonrpc, id, method]
+              properties:
+                jsonrpc:
+                  type: string
+                  enum: ["2.0"]
+                id:
+                  type: integer
+                method:
+                  type: string
+                  enum: ["tools/list", "tools/call"]
+                params:
+                  type: object
+      responses:
+        "200":
+          description: JSON-RPC tool response
+          content:
+            application/json:
+              schema:
+                type: object

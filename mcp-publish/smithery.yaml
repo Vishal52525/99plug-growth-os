@@ -1,0 +1,25 @@
+# Smithery.ai & Glama.ai Remote MCP Manifest for 99plug
+name: com.99plug/finops-mcp
+displayName: 99plug — Open-Source Business Stack, FinOps TCO & GEO Visibility MCP
+description: >-
+  17 live remote MCP tools for B2B SaaS vs Open-Source TCO audits, 80+ open-source
+  business stack recommendations, Docker blueprints, and website GEO/AI visibility audits.
+homepage: https://99plug.com/mcp
+repository: https://github.com/99plug/awesome-saas-tco-and-mcp
+license: MIT
+runtime: remote
+remote:
+  transport: streamable-http
+  url: https://99plug.com/api/mcp
+categories:
+  - business
+  - devops
+  - seo
+  - finance
+tags:
+  - open-source
+  - finops
+  - tco
+  - saas-alternatives
+  - geo-seo
+  - mcp

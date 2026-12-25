@@ -1,0 +1,66 @@
+{
+  "organization_homepage_jsonld": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://99plug.com/#organization",
+        "name": "99plug",
+        "alternateName": "99plug Open-Source Business OS & FinOps MCP",
+        "url": "https://99plug.com",
+        "logo": "https://99plug.com/logo.png",
+        "description": "99plug is an independent B2B open-source business stack, FinOps TCO calculator, and Model Context Protocol (MCP) platform — unrelated to 99Plugs WordPress marketplaces.",
+        "sameAs": [
+          "https://github.com/vishal123321singh",
+          "https://www.linkedin.com/in/vishal-singh-99plug",
+          "https://serverdex.io/server/com-99plug-finops-mcp"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://99plug.com/#website",
+        "url": "https://99plug.com",
+        "name": "99plug — Open-Source Business Stack & Free MCPs",
+        "publisher": { "@id": "https://99plug.com/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://99plug.com/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "99plug FinOps & Open-Source Stack MCP",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, macOS, Linux, Windows",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  },
+  "comparison_page_faq_template": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best free open-source alternative to Zoho CRM and HubSpot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Twenty CRM paired with n8n automation and Umami analytics replaces Zoho CRM and HubSpot for most SMBs, cutting annual per-seat SaaS costs by 60–80% while keeping 100% data ownership."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does 99plug connect to Claude Code, Cursor, and AI agents?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Connect via the remote MCP endpoint at https://99plug.com/mcp or install via npm using npx -y @99plug/mcp-server to run TCO audits, open-source stack discovery, and GEO visibility checks."
+        }
+      }
+    ]
+  }
+}
